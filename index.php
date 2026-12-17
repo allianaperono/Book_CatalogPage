@@ -83,7 +83,7 @@ require "header.php";
                         </div>
                         <div class="card-body">
                             <h4 class="card-title"><?php echo $item["name"]; ?></h4>
-                            <p class="card-text"><?php echo $item["category"]; ?><br><?php echo formatPrice($item["price"]); ?><br>
+                            <p class="card-text"><span class="book-category"><?php echo $item["category"]; ?></span><br><?php echo formatPrice($item["price"]); ?><br>
                             <span class="badge <?php echo $color; ?>"><?php echo $label; ?></span> <?php echo $item["stock"]; ?> left</p>
                             <a href="#" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#book<?php echo $number; ?>">View book</a>
                         </div>
@@ -102,4 +102,16 @@ require "header.php";
                 </div>
             <?php } ?>
             </div>
+            <script>
+                var selectedCategory = new URLSearchParams(window.location.search).get("category");
+                if (selectedCategory) {
+                    var books = document.getElementsByClassName("book-card");
+                    for (var i = 0; i < books.length; i++) {
+                        var category = books[i].getElementsByClassName("book-category")[0].textContent.trim();
+                        if (category !== selectedCategory) {
+                            books[i].parentElement.style.display = "none";
+                        }
+                    }
+                }
+            </script>
 <?php require "footer.php"; ?>
