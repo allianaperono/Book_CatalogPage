@@ -1,7 +1,7 @@
-</main>
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-
-    <footer class="site-footer text-center py-9 mt-7">Yanna © 2026. All rights reserved. </footer>
-
+        </main>
+    </div>
+    <footer class="site-footer text-center py-9 mt-7">
+        Yanna &copy; <?php echo date("Y"); ?>. All rights reserved.
+    </footer>
 </body>
 </html>

@@ -1,15 +1,11 @@
 <?php
 $items = [
-    ["name" => "Noli Me Tangere", "category" => "Filipino Classics", "price" => 395, "stock" => 12, "description" => "Jose Rizal's novel about Crisostomo Ibarra, who returns home and confronts abuses under Spanish colonial rule."],
-    ["name" => "El Filibusterismo", "category" => "Filipino Classics", "price" => 450, "stock" => 8, "description" => "Rizal's darker sequel, where Ibarra returns disguised as the jeweler Simoun to plot revenge."],
-    ["name" => "Florante at Laura", "category" => "Poetry", "price" => 299, "stock" => 3, "description" => "Francisco Balagtas's narrative poem of love, betrayal and courage in the kingdom of Albania."],
-    ["name" => "Pride and Prejudice", "category" => "Romance", "price" => 420, "stock" => 0, "description" => "Jane Austen's story of Elizabeth Bennet and Mr. Darcy, and how first impressions can mislead."],
-    ["name" => "The Little Prince", "category" => "Children", "price" => 350, "stock" => 5, "description" => "Antoine de Saint-Exupery's tale of a young prince who travels between planets and learns what matters."],
-    ["name" => "Dune", "category" => "Science Fiction", "price" => 699, "stock" => 0, "description" => "Frank Herbert's epic about Paul Atreides on a desert planet that holds a priceless spice."],
-    ["name" => "Jane Eyre", "category" => "Romance", "price" => 380, "stock" => 10, "description" => "Charlotte Bronte's novel of an orphaned governess who holds on to her independence and finds love."],
-    ["name" => "Little Women", "category" => "Classics", "price" => 360, "stock" => 2, "description" => "Louisa May Alcott's story of the four March sisters growing up."],
-    ["name" => "Ibong Adarna", "category" => "Filipino Classics", "price" => 250, "stock" => 7, "description" => "A Filipino narrative poem about three princes searching for a magical bird to cure their father."],
-    ["name" => "Emma", "category" => "Romance", "price" => 390, "stock" => 4, "description" => "Jane Austen's comedy about a young woman whose matchmaking keeps going wrong."],
+    ["name" => "The Summer I Turned Pretty Trilogy", "category" => "Romance", "price" => 1500, "stock" => 12, "description" => "Jenny Han's story of Belly and the summer that changes things between her and two brothers.", "image" => "image/tsitp.png"],
+    ["name" => "The Song of Achilles", "category" => "Mythology", "price" => 550, "stock" => 3, "description" => "Madeline Miller retells the story of Achilles through the eyes of Patroclus.", "image" => "image/song.png"],
+    ["name" => "The Lord of the Rings", "category" => "Fantasy", "price" => 899, "stock" => 8, "description" => "J.R.R. Tolkien's epic about Frodo's quest to destroy the One Ring.", "image" => "image/rings.png"],
+    ["name" => "Harry Potter and the Philosopher's Stone", "category" => "Fantasy", "price" => 650, "stock" => 0, "description" => "J.K. Rowling's first book about a boy who learns he is a wizard and goes to Hogwarts.", "image" => "image/harry.png"],
+    ["name" => "Dune", "category" => "Science Fiction", "price" => 699, "stock" => 5, "description" => "Frank Herbert's epic about Paul Atreides on a desert planet that holds a priceless spice.", "image" => "image/Dune.png"],
+    ["name" => "The Little Prince", "category" => "Children", "price" => 350, "stock" => 7, "description" => "Antoine de Saint-Exupery's tale of a young prince who travels between planets and learns what matters.", "image" => "image/prince.png"],
 ];
 
 function formatPrice($amount) {
@@ -24,15 +20,35 @@ function getInventoryValue($items) {
     return $total;
 }
 
+function getCategory($items) {
+    $categories = [];
+    foreach ($items as $item) {
+        $categories[] = $item["category"];
+    }
+    return array_unique($categories);
+}
 
 $category = "All";
 if (isset($_GET["category"])) {
     $category = $_GET["category"];
 }
 
+function getTotalStock($items) {
+    $total = 0;
+    foreach ($items as $item) {
+        $total = $total + $item["stock"];
+    }
+    return $total;
+}
+
+$search = "";
+if (isset($_GET["search"])) {
+    $search = $_GET["search"];
+}
+
 require "header.php";
 ?>
-            <p class="summary fw-semibold px-5 py-3 my-5">Summary: total inventory value <strong><?php echo formatPrice(getInventoryValue($items)); ?></strong></p>
+            <p class="summary fw-semibold px-5 py-3 my-5">Summary: total inventory value <strong><?php echo formatPrice(getInventoryValue($items)); ?></strong> | Books in stock: <strong><?php echo getTotalStock($items); ?></strong></p>
 
             <section class="hero row align-items-center px-5 py-7 g-5 mb-7">
                 <div class="col-12 md:col-4">
@@ -40,19 +56,16 @@ require "header.php";
                     <a href="#catalog" class="btn-solid theme-primary btn-peach">Explore more</a>
                 </div>
                 <div class="col-8 md:col-5 text-center">
-                    <svg viewBox="0 0 220 170" width="100%" style="max-width: 280px" role="img" aria-label="Open book on a stack of books">
-                            <rect x="30" y="128" width="160" height="28" rx="4" fill="#8a4b22"/><rect x="38" y="135" width="150" height="14" fill="#f3e3c3"/>
-                            <rect x="42" y="100" width="140" height="28" rx="4" fill="#2f5d50"/><rect x="50" y="107" width="130" height="14" fill="#f3e3c3"/>
-                            <path d="M110 40 Q70 15 25 35 V92 Q70 75 110 100 Q150 75 195 92 V35 Q150 15 110 40Z" fill="#fbefd5" stroke="#8a4b22" stroke-width="4"/>
-                            <path d="M110 40V100" stroke="#8a4b22" stroke-width="3"/>
-                        </svg>
+                    <img src="image/main.png" alt="Stack of books" style="max-width: 100%">
                 </div>
                 <div class="col-4 md:col-3"><p class="cream">Find your next favorite story.</p></div>
             </section>
 
             <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
                 <h2 class="cream fw-bold text-uppercase fs-2xl me-auto mb-0">Books</h2>
-                <input class="form-control" type="search" placeholder="Search....." aria-label="Search" style="max-width: 220px">
+                <form action="index.php#catalog" method="get">
+                    <input class="form-control" type="search" name="search" placeholder="Search....." aria-label="Search" style="max-width: 220px" value="<?php echo htmlspecialchars($search); ?>">
+                </form>
             </div>
 
             <div id="catalog" class="row row-cols-2 md:row-cols-3 g-5">
@@ -60,6 +73,10 @@ require "header.php";
             <?php foreach ($items as $item) { ?>
                 <?php
                 if ($category != "All" && $item["category"] != $category) {
+                    continue;
+                }
+
+                if ($search != "" && stripos($item["name"], $search) === false) {
                     continue;
                 }
 
@@ -78,12 +95,10 @@ require "header.php";
                 ?>
                 <div class="col">
                     <section class="card book-card" style="max-width: 320px">
-                        <div class="card-img-top tile">
-                            <div class="book hand"><?php echo $item["name"]; ?></div>
-                        </div>
+                        <img src="<?php echo $item["image"]; ?>" class="card-img-top" alt="<?php echo $item["name"]; ?>">
                         <div class="card-body">
                             <h4 class="card-title"><?php echo $item["name"]; ?></h4>
-                            <p class="card-text"><span class="book-category"><?php echo $item["category"]; ?></span><br><?php echo formatPrice($item["price"]); ?><br>
+                            <p class="card-text"><?php echo $item["category"]; ?><br><?php echo formatPrice($item["price"]); ?><br>
                             <span class="badge <?php echo $color; ?>"><?php echo $label; ?></span> <?php echo $item["stock"]; ?> left</p>
                             <a href="#" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#book<?php echo $number; ?>">View book</a>
                         </div>
@@ -102,16 +117,5 @@ require "header.php";
                 </div>
             <?php } ?>
             </div>
-            <script>
-                var selectedCategory = new URLSearchParams(window.location.search).get("category");
-                if (selectedCategory) {
-                    var books = document.getElementsByClassName("book-card");
-                    for (var i = 0; i < books.length; i++) {
-                        var category = books[i].getElementsByClassName("book-category")[0].textContent.trim();
-                        if (category !== selectedCategory) {
-                            books[i].parentElement.style.display = "none";
-                        }
-                    }
-                }
-            </script>
+
 <?php require "footer.php"; ?>
